@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reservas — Bites & Co</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <style>
+        /* ── Mesas: visual grid de tarjetas ── */
+        .mesas-section {
+            margin-bottom: 32px;
+        }
+        .mesas-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .mesas-section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .mesas-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 14px;
+        }
+        .mesa-card {
+            background: var(--bg-2);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-card);
+            transition: all var(--transition);
+            position: relative;
+            cursor: default;
+            animation: fadeUp .35s ease both;
+        }
+        .mesa-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--pink);
+        }
+        .mesa-icon {
+            width: 48px; height: 48px;
+            border-radius: var(--radius);
+            background: var(--gradient-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(255,182,193,.35);
+        }
+        .mesa-numero {
+            font-family: 'Poppins', sans-serif;
+            font-size: .95rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .mesa-cap {
+            font-size: .75rem;
+            color: var(--text-3);
+            font-weight: 600;
+        }
+        .mesa-card-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        /* ── Form modal de nueva mesa ── */
+        .mesa-form-panel {
+            background: var(--bg-2);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 32px;
+            animation: fadeUp .35s ease;
+        }
+        .mesa-form-panel.hidden { display: none; }
+        .mesa-form-panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .mesa-form-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .mesa-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        @media (max-width: 500px) { .mesa-form-grid { grid-template-columns: 1fr; } }
+
+        /* ── Reservas section ── */
+        .reservas-section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .reservas-section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .reservas-filters {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Nueva reserva: layout 2 cols dentro del modal */
+        .reserva-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        .reserva-form-grid .form-group-full { grid-column: 1 / -1; }
+        @media (max-width: 560px) { .reserva-form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="app-layout">
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-page-pill">
+                    <div class="topbar-page-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                    <span class="page-title">Reservas</span>
+                </div>
+                <span class="page-subtitle">Gestion de reservas y mesas</span>
+            </div>
+            <div class="topbar-right">
+                <div class="live-dot"></div>
+                <div class="user-chip">
+                    <div class="user-avatar" id="user-avatar-letter">?</div>
+                    <div class="user-info-wrap">
+                        <span class="user-nombre" id="user-nombre"></span>
+                        <span class="user-rol-text" id="user-rol"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="page-content">
+
+            <!-- ══ SECCION MESAS ══ -->
+            <section class="mesas-section">
+                <div class="mesas-section-header">
+                    <h2 class="mesas-section-title">Mesas del restaurante</h2>
+                    <button class="btn btn-primary btn-sm" id="btn-show-mesa-form">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        Nueva mesa
+                    </button>
+                </div>
+
+                <!-- Formulario de mesa (oculto por defecto) -->
+                <div class="mesa-form-panel hidden" id="mesa-form-panel">
+                    <div class="mesa-form-panel-header">
+                        <span class="mesa-form-title">Registrar nueva mesa</span>
+                        <button class="btn btn-ghost btn-sm btn-icon-sm" id="btn-close-mesa-form" aria-label="Cerrar">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <form id="mesa-form">
+                        <div class="mesa-form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Numero de mesa *</label>
+                                <input type="text" id="input-numero-mesa" class="form-control" placeholder="Ej: MESA-5" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Capacidad (personas) *</label>
+                                <input type="number" id="input-capacidad" class="form-control" placeholder="4" min="1" required />
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-sm">Guardar mesa</button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="btn-cancelar-mesa">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Grid de tarjetas de mesas -->
+                <div class="mesas-cards-grid" id="mesas-grid">
+                    <div style="grid-column:1/-1;text-align:center;color:var(--text-3);padding:24px;font-weight:600;">Cargando mesas...</div>
+                </div>
+            </section>
+
+            <div class="divider" style="margin:8px 0 32px;"></div>
+
+            <!-- ══ SECCION RESERVAS ══ -->
+            <section class="reservas-section">
+                <div class="reservas-section-header">
+                    <h2 class="reservas-section-title">Lista de reservas</h2>
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                        <div class="reservas-filters">
+                            <input type="date" id="filtro-fecha" class="form-control form-control-sm" />
+                            <select id="filtro-estado" class="form-control form-control-sm">
+                                <option value="">Todos los estados</option>
+                                <option value="pendiente">Pendiente</option>
+                                <option value="confirmada">Confirmada</option>
+                                <option value="cancelada">Cancelada</option>
+                                <option value="finalizada">Finalizada</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary btn-sm" id="btn-show-reserva-form">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            Nueva reserva
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-body">
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Cliente</th>
+                                        <th>Telefono</th>
+                                        <th>Personas</th>
+                                        <th>Fecha</th>
+                                        <th>Hora</th>
+                                        <th>Mesa</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reservas-tbody">
+                                    <tr><td colspan="9" style="text-align:center;color:var(--text-3);padding:24px;">Cargando...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+</div>
+
+<!-- Modal nueva reserva -->
+<div class="modal-overlay hidden" id="modal-reserva-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <span class="modal-title">Nueva reserva</span>
+            <button class="modal-close" id="btn-close-reserva-modal" aria-label="Cerrar">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="reserva-form">
+                <div class="reserva-form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Nombre del cliente *</label>
+                        <input type="text" id="input-nombre-cliente" class="form-control" placeholder="Nombre completo" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Telefono *</label>
+                        <input type="text" id="input-telefono" class="form-control" placeholder="Numero de telefono" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Fecha *</label>
+                        <input type="date" id="input-fecha" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Hora *</label>
+                        <input type="time" id="input-hora" class="form-control" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Personas *</label>
+                        <input type="number" id="input-personas" class="form-control" placeholder="0" min="1" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Mesa *</label>
+                        <select id="input-mesa" class="form-control" required>
+                            <option value="">Seleccione una mesa</option>
+                        </select>
+                    </div>
+                    <div class="form-group form-group-full">
+                        <label class="form-label">Observaciones</label>
+                        <textarea id="input-observaciones" class="form-control" placeholder="Observaciones adicionales" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="form-actions" style="margin-top:8px;">
+                    <button type="submit" class="btn btn-primary">Guardar reserva</button>
+                    <button type="button" class="btn btn-ghost" id="btn-cancelar-reserva">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/core/app.js"></script>
+<script src="../js/core/sesion.guard.js"></script>
+<script src="../js/core/sidebar.js"></script>
+<script src="../js/core/router.js"></script>
+<script src="../js/services/api.service.js"></script>
+<script src="../js/services/auth.service.js"></script>
+<script src="../js/services/ui.service.js"></script>
+<script src="../js/services/reservas.service.js"></script>
+<script src="../js/views/reservas.view.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('sidebar-container').innerHTML = renderSidebar('reservas');
+    initSidebar();
+
+    const usuario = SesionGuard.getUser();
+    if (usuario) {
+        document.getElementById('user-nombre').textContent = usuario.nombre;
+        document.getElementById('user-rol').textContent    = usuario.rol;
+        document.getElementById('user-avatar-letter').textContent = (usuario.nombre || '?')[0].toUpperCase();
+    }
+
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+        await AuthService.logout();
+        SesionGuard.clearSession();
+        window.location.href = '../index.html';
+    });
+
+    // Mesa form toggle
+    const mesaPanel   = document.getElementById('mesa-form-panel');
+    const showMesa    = document.getElementById('btn-show-mesa-form');
+    const closeMesa   = document.getElementById('btn-close-mesa-form');
+    const cancelMesa  = document.getElementById('btn-cancelar-mesa');
+    if (showMesa)   showMesa.addEventListener('click',  () => mesaPanel.classList.remove('hidden'));
+    if (closeMesa)  closeMesa.addEventListener('click', () => mesaPanel.classList.add('hidden'));
+    if (cancelMesa) cancelMesa.addEventListener('click',() => mesaPanel.classList.add('hidden'));
+
+    // Reserva modal toggle
+    const reservaOverlay = document.getElementById('modal-reserva-overlay');
+    const showReserva    = document.getElementById('btn-show-reserva-form');
+    const closeReserva   = document.getElementById('btn-close-reserva-modal');
+    const cancelReserva  = document.getElementById('btn-cancelar-reserva');
+    if (showReserva)   showReserva.addEventListener('click',  () => reservaOverlay.classList.remove('hidden'));
+    if (closeReserva)  closeReserva.addEventListener('click', () => reservaOverlay.classList.add('hidden'));
+    if (cancelReserva) cancelReserva.addEventListener('click',() => reservaOverlay.classList.add('hidden'));
+    if (reservaOverlay) reservaOverlay.addEventListener('click', e => { if (e.target === reservaOverlay) reservaOverlay.classList.add('hidden'); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Productos — Bites & Co</title>
+    <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+
+<div class="app-layout">
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-page-pill">
+                    <div class="topbar-page-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                        </svg>
+                    </div>
+                    <span class="page-title">Productos</span>
+                </div>
+                <span class="page-subtitle">Gestion del menu</span>
+            </div>
+            <div class="topbar-right">
+                <div class="live-dot"></div>
+                <div class="user-chip">
+                    <div class="user-avatar" id="user-avatar-letter">?</div>
+                    <div class="user-info-wrap">
+                        <span class="user-nombre" id="user-nombre"></span>
+                        <span class="user-rol-text" id="user-rol"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="content-grid">
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Registrar producto</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="producto-form">
+                            <div class="form-group">
+                                <label class="form-label">Nombre *</label>
+                                <input type="text" id="input-nombre" class="form-control" placeholder="Nombre del producto" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Descripcion</label>
+                                <textarea id="input-descripcion" class="form-control" placeholder="Descripcion del producto" rows="2"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Precio *</label>
+                                <input type="number" id="input-precio" class="form-control" placeholder="0" min="1" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Categoria *</label>
+                                <select id="input-categoria" class="form-control" required>
+                                    <option value="">Seleccione una categoria</option>
+                                    <option value="1">Entradas</option>
+                                    <option value="2">Bebidas</option>
+                                    <option value="3">Platos fuertes</option>
+                                    <option value="4">Postres</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                                    <input type="checkbox" id="input-disponible" checked />
+                                    Disponible en menu
+                                </label>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                                <button type="button" class="btn btn-ghost" id="btn-cancelar">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Lista de productos</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Nombre</th>
+                                        <th>Categoria</th>
+                                        <th>Precio</th>
+                                        <th>Disponible</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="productos-tbody">
+                                    <tr><td colspan="6" style="text-align:center;color:var(--text-3);padding:24px;">Cargando...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/core/app.js"></script>
+<script src="../js/core/sesion.guard.js"></script>
+<script src="../js/core/sidebar.js"></script>
+<script src="../js/core/router.js"></script>
+<script src="../js/services/api.service.js"></script>
+<script src="../js/services/auth.service.js"></script>
+<script src="../js/services/ui.service.js"></script>
+<script src="../js/services/productos.service.js"></script>
+<script src="../js/views/productos.view.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('sidebar-container').innerHTML = renderSidebar('productos');
+    initSidebar();
+
+    const usuario = SesionGuard.getUser();
+    if (usuario) {
+        document.getElementById('user-nombre').textContent = usuario.nombre;
+        document.getElementById('user-rol').textContent    = usuario.rol;
+        document.getElementById('user-avatar-letter').textContent = (usuario.nombre || '?')[0].toUpperCase();
+    }
+
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+        await AuthService.logout();
+        SesionGuard.clearSession();
+        window.location.href = '../index.html';
+    });
+});
+</script>
+</body>
+</html>

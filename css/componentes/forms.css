@@ -1,0 +1,158 @@
+/* ============================================================
+   FORMS —  STYLES
+   ============================================================ */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-label {
+    display: block;
+
+    font-size: .82rem;
+    font-weight: 800;
+
+    color: var(--text-2);
+
+    letter-spacing: .02em;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 16px;
+
+    background: var(--bg-2);
+
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+
+    font-family: 'Nunito', sans-serif;
+    font-size: .9rem;
+    font-weight: 500;
+
+    color: var(--text);
+
+    outline: none;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition),
+        background-color var(--transition);
+}
+
+.form-control::placeholder {
+    color: var(--text-3);
+    font-weight: 400;
+}
+
+.form-control:hover:not(:focus) {
+    border-color: rgba(255,182,193,.65);
+    background: #fff;
+}
+
+.form-control:focus {
+    border-color: var(--pink);
+
+    background: #fff;
+
+    box-shadow:
+        0 0 0 4px rgba(255,182,193,.15),
+        0 4px 12px rgba(255,182,193,.08);
+}
+
+.form-control-sm {
+    min-height: 38px;
+    padding: 8px 12px;
+    font-size: .82rem;
+    border-radius: 10px;
+}
+
+/* Select */
+
+select.form-control {
+    cursor: pointer;
+
+    appearance: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%239a8a9e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+
+    padding-right: 40px;
+}
+
+/* Textarea */
+
+textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+    padding-top: 12px;
+}
+
+/* ============================================================
+   ACTIONS
+   ============================================================ */
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-top: 24px;
+
+    width: 100%;
+}
+
+.form-actions > * {
+    width: 100%;
+}
+
+/* ============================================================
+   CHECKBOX
+   ============================================================ */
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+
+    accent-color: var(--pink-deep);
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   FORM CARD SPACING
+   ============================================================ */
+
+.card-body .form-group:last-child {
+    margin-bottom: 0;
+}
+
+/* ============================================================
+   DESKTOP
+   ============================================================ */
+
+@media (min-width: 992px) {
+
+    .form-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .form-actions > * {
+        width: auto;
+    }
+
+}

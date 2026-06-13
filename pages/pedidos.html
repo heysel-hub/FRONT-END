@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pedidos — RESTAURANTE XYZ</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <style>
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 10px;
+            align-items: flex-end;
+        }
+        .form-group-btn { display: flex; align-items: flex-end; }
+        @media (max-width: 560px) {
+            .form-row { grid-template-columns: 1fr 80px auto; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-layout">
+    <div id="sidebar-container"></div>
+
+    <div class="main-content">
+
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-page-pill">
+                    <div class="topbar-page-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                    </div>
+                    <span class="page-title">Pedidos</span>
+                </div>
+                <span class="page-subtitle">Pedidos del restaurante</span>
+            </div>
+            <div class="topbar-right">
+                <div class="live-dot"></div>
+                <div class="user-chip">
+                    <div class="user-avatar" id="user-avatar-letter">?</div>
+                    <div class="user-info-wrap">
+                        <span class="user-nombre" id="user-nombre"></span>
+                        <span class="user-rol-text" id="user-rol"></span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="content-grid">
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Nuevo pedido</h3>
+                    </div>
+                    <div class="card-body">
+                        <form id="pedido-form">
+                            <div class="form-group">
+                                <label class="form-label">Mesa *</label>
+                                <input type="number" id="input-mesa-pedido" class="form-control" placeholder="ID de la mesa" min="1" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Fecha *</label>
+                                <input type="date" id="input-fecha-pedido" class="form-control" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Hora *</label>
+                                <input type="time" id="input-hora-pedido" class="form-control" required />
+                            </div>
+
+                            <div class="divider"></div>
+                            <h4 class="section-title">Agregar productos</h4>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Producto</label>
+                                    <select id="input-producto" class="form-control">
+                                        <option value="">Seleccione un producto</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Cantidad</label>
+                                    <input type="number" id="input-cantidad" class="form-control" value="1" min="1" />
+                                </div>
+                                <div class="form-group form-group-btn">
+                                    <button type="button" class="btn btn-secondary btn-sm" id="btn-agregar-producto">Agregar</button>
+                                </div>
+                            </div>
+
+                            <div class="table-wrap" style="margin-bottom:12px;">
+                                <table class="table">
+                                    <thead>
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Cant.</th>
+                                            <th>Precio</th>
+                                            <th>Subtotal</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="detalles-tbody">
+                                        <tr><td colspan="5" style="color:var(--text-3);font-weight:500;">Sin productos agregados.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="pedido-total">
+                                <span>Total:</span>
+                                <span id="pedido-total">$0</span>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Crear pedido</button>
+                                <button type="button" class="btn btn-ghost" id="btn-cancelar-pedido">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Lista de pedidos</h3>
+                        <div class="card-filters">
+                            <select id="filtro-estado-pedido" class="form-control form-control-sm">
+                                <option value="">Todos los estados</option>
+                                <option value="pendiente">Pendiente</option>
+                                <option value="en_preparacion">En preparacion</option>
+                                <option value="entregado">Entregado</option>
+                                <option value="pagado">Pagado</option>
+                                <option value="cancelado">Cancelado</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-wrap">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Mesa</th>
+                                        <th>Fecha y Hora</th>
+                                        <th>Productos</th>
+                                        <th>Total</th>
+                                        <th>Estado</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="pedidos-tbody">
+                                    <tr><td colspan="7" style="text-align:center;color:var(--text-3);padding:24px;">Cargando...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/core/app.js"></script>
+<script src="../js/core/sesion.guard.js"></script>
+<script src="../js/core/sidebar.js"></script>
+<script src="../js/core/router.js"></script>
+<script src="../js/services/api.service.js"></script>
+<script src="../js/services/auth.service.js"></script>
+<script src="../js/services/ui.service.js"></script>
+<script src="../js/services/pedidos.service.js"></script>
+<script src="../js/services/productos.service.js"></script>
+<script src="../js/views/pedidos.view.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    document.getElementById('sidebar-container').innerHTML = renderSidebar('pedidos');
+    initSidebar();
+
+    const usuario = SesionGuard.getUser();
+    if (usuario) {
+        document.getElementById('user-nombre').textContent = usuario.nombre;
+        document.getElementById('user-rol').textContent    = usuario.rol;
+        document.getElementById('user-avatar-letter').textContent = (usuario.nombre || '?')[0].toUpperCase();
+    }
+
+    document.getElementById('btn-logout').addEventListener('click', async () => {
+        await AuthService.logout();
+        SesionGuard.clearSession();
+        window.location.href = '../index.html';
+    });
+});
+</script>
+</body>
+</html>

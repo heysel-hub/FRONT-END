@@ -1,0 +1,101 @@
+/* ============================================================
+   BUTTONS — STYLES
+   ============================================================ */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 20px;
+    border-radius: var(--radius-pill);
+    font-family: 'Nunito', sans-serif;
+    font-size: .84rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all var(--transition);
+    white-space: nowrap;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: .02em;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    transition: opacity var(--transition);
+}
+
+.btn:hover::after   { opacity: .08; }
+.btn:active::after  { opacity: .18; }
+
+/* Primary (pink gradient) */
+.btn-primary {
+    background: var(--gradient-btn);
+    color: #fff;
+    box-shadow: 0 4px 18px rgba(255,182,193,.45);
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(255,182,193,.6);
+}
+.btn-primary:active { transform: translateY(0); }
+
+/* Secondary (mint) */
+.btn-secondary {
+    background: var(--mint-soft);
+    color: var(--secondary-text);
+    border-color: rgba(168,230,207,.5);
+}
+.btn-secondary:hover {
+    background: var(--mint);
+    color: #fff;
+    border-color: var(--mint);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(168,230,207,.5);
+}
+
+/* Danger */
+.btn-danger {
+    background: var(--danger-bg);
+    color: #8c2a2a;
+    border-color: rgba(242,139,139,.3);
+}
+.btn-danger:hover {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(242,139,139,.4);
+}
+
+/* Ghost */
+.btn-ghost {
+    background: transparent;
+    color: var(--text-2);
+    border-color: var(--border);
+}
+.btn-ghost:hover {
+    background: var(--pink-light);
+    border-color: var(--pink);
+    color: var(--primary-text);
+}
+
+/* Sizes */
+.btn-sm { padding: 6px 14px; font-size: .78rem; }
+.btn-lg { padding: 12px 28px; font-size: .94rem; }
+.btn-full { width: 100%; }
+.btn-icon { padding: 8px; border-radius: var(--radius); }
+.btn-icon-sm { padding: 5px; border-radius: 8px; }
+
+.btn:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
